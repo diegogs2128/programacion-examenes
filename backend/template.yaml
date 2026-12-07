@@ -1,0 +1,137 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Reto tecnico - Programacion de examenes (API Gateway + Lambda Java 21 + DynamoDB)
+
+Parameters:
+  DynamoDbEndpoint:
+    Type: String
+    Default: http://dynamodb-local:8000
+    Description: >-
+      Endpoint de DynamoDB. El valor por defecto apunta al contenedor de DynamoDB Local
+      (docker-compose.yml). Vacio para usar el servicio real de AWS.
+
+Globals:
+  Function:
+    Runtime: java21
+    MemorySize: 1024
+    Timeout: 30
+    Environment:
+      Variables:
+        DYNAMODB_ENDPOINT: !Ref DynamoDbEndpoint
+        TABLA_EXAMENES: Examenes
+        TABLA_AGENDA: ExamenesAgenda
+        TABLA_CATALOGOS: Catalogos
+        ZONA_HORARIA: America/Lima
+        # Arranque en frio mas corto: solo el compilador C1.
+        JAVA_TOOL_OPTIONS: -XX:+TieredCompilation -XX:TieredStopAtLevel=1
+  Api:
+    Cors:
+      AllowOrigin: "'*'"
+      AllowMethods: "'GET,POST,PUT,DELETE,OPTIONS'"
+      AllowHeaders: "'Content-Type'"
+
+Resources:
+  # Una sola Lambda atiende todas las rutas: en local eso significa un unico contenedor
+  # caliente en lugar de uno por endpoint.
+  ExamenesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: pe.innova.examenes.http.ApiHandler::handleRequest
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ExamenesTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AgendaTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref CatalogosTable
+      Events:
+        ListarCatalogos:
+          Type: Api
+          Properties:
+            Path: /catalogos
+            Method: get
+        ProgramarExamen:
+          Type: Api
+          Properties:
+            Path: /examenes
+            Method: post
+        ListarExamenes:
+          Type: Api
+          Properties:
+            Path: /examenes
+            Method: get
+        ObtenerExamen:
+          Type: Api
+          Properties:
+            Path: /examenes/{id}
+            Method: get
+        EditarExamen:
+          Type: Api
+          Properties:
+            Path: /examenes/{id}
+            Method: put
+        CancelarExamen:
+          Type: Api
+          Properties:
+            Path: /examenes/{id}
+            Method: delete
+
+  # "sam local" no crea tablas: en local las crea seed/init.sh con este mismo esquema.
+  ExamenesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: Examenes
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+        - AttributeName: sedeId
+          AttributeType: S
+        - AttributeName: fechaHora
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: sede-fecha-index
+          KeySchema:
+            - AttributeName: sedeId
+              KeyType: HASH
+            - AttributeName: fechaHora
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  AgendaTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: ExamenesAgenda
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: agendaId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: agendaId
+          KeyType: HASH
+
+  CatalogosTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: Catalogos
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: tipo
+          AttributeType: S
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: tipo
+          KeyType: HASH
+        - AttributeName: id
+          KeyType: RANGE
+
+Outputs:
+  ApiUrl:
+    Description: URL base del API
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod"

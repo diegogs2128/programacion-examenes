@@ -1,0 +1,20 @@
+{
+  "Catalogos": [
+    { "PutRequest": { "Item": { "tipo": { "S": "SEDE" },  "id": { "S": "SEDE-01" },  "nombre": { "S": "Sede San Miguel" } } } },
+    { "PutRequest": { "Item": { "tipo": { "S": "SEDE" },  "id": { "S": "SEDE-02" },  "nombre": { "S": "Sede Los Olivos" } } } },
+    { "PutRequest": { "Item": { "tipo": { "S": "SEDE" },  "id": { "S": "SEDE-03" },  "nombre": { "S": "Sede Arequipa" } } } },
+
+    { "PutRequest": { "Item": { "tipo": { "S": "GRADO" }, "id": { "S": "GRADO-01" }, "nombre": { "S": "1ro de Secundaria" } } } },
+    { "PutRequest": { "Item": { "tipo": { "S": "GRADO" }, "id": { "S": "GRADO-02" }, "nombre": { "S": "2do de Secundaria" } } } },
+    { "PutRequest": { "Item": { "tipo": { "S": "GRADO" }, "id": { "S": "GRADO-03" }, "nombre": { "S": "3ro de Secundaria" } } } },
+    { "PutRequest": { "Item": { "tipo": { "S": "GRADO" }, "id": { "S": "GRADO-04" }, "nombre": { "S": "4to de Secundaria" } } } },
+    { "PutRequest": { "Item": { "tipo": { "S": "GRADO" }, "id": { "S": "GRADO-05" }, "nombre": { "S": "5to de Secundaria" } } } },
+
+    { "PutRequest": { "Item": { "tipo": { "S": "CURSO" }, "id": { "S": "CURSO-01" }, "nombre": { "S": "Matem\u00e1tica" } } } },
+    { "PutRequest": { "Item": { "tipo": { "S": "CURSO" }, "id": { "S": "CURSO-02" }, "nombre": { "S": "Comunicaci\u00f3n" } } } },
+    { "PutRequest": { "Item": { "tipo": { "S": "CURSO" }, "id": { "S": "CURSO-03" }, "nombre": { "S": "Ciencia y Tecnolog\u00eda" } } } },
+    { "PutRequest": { "Item": { "tipo": { "S": "CURSO" }, "id": { "S": "CURSO-04" }, "nombre": { "S": "Ciencias Sociales" } } } },
+    { "PutRequest": { "Item": { "tipo": { "S": "CURSO" }, "id": { "S": "CURSO-05" }, "nombre": { "S": "Ingl\u00e9s" } } } },
+    { "PutRequest": { "Item": { "tipo": { "S": "CURSO" }, "id": { "S": "CURSO-06" }, "nombre": { "S": "Arte y Cultura" } } } }
+  ]
+}

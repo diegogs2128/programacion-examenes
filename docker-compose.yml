@@ -1,0 +1,28 @@
+services:
+  dynamodb-local:
+    image: amazon/dynamodb-local:latest
+    container_name: dynamodb-local
+    command: "-jar DynamoDBLocal.jar -sharedDb -inMemory"
+    ports:
+      - "8000:8000"
+    networks:
+      - examenes-net
+
+  # Crea las tablas y carga sedes, grados y cursos; termina solo al acabar.
+  # Como DynamoDB Local corre en memoria, hay que repetirlo si se reinicia: docker compose up -d
+  dynamodb-init:
+    image: amazon/aws-cli:latest
+    container_name: dynamodb-init
+    depends_on:
+      - dynamodb-local
+    environment:
+      DYNAMODB_ENDPOINT: http://dynamodb-local:8000
+    volumes:
+      - ./seed:/seed:ro
+    entrypoint: ["/bin/sh", "/seed/init.sh"]
+    networks:
+      - examenes-net
+
+networks:
+  examenes-net:
+    name: examenes-net

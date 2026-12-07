@@ -1,0 +1,4 @@
+# Los scripts se ejecutan dentro de contenedores Linux: siempre con fin de línea LF,
+# también cuando el repositorio se clona en Windows.
+* text=auto
+*.sh text eol=lf

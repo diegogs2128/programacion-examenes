@@ -1,0 +1,8 @@
+# Opciones por defecto para que "sam local start-api" funcione sin argumentos.
+version = 0.1
+
+[default.local_start_api.parameters]
+# Misma red de Docker que DynamoDB Local (docker-compose.yml): la Lambda lo alcanza como dynamodb-local:8000.
+docker_network = "examenes-net"
+# Mantiene el contenedor de la Lambda encendido entre peticiones: sin esto cada llamada paga el arranque de la JVM.
+warm_containers = "EAGER"

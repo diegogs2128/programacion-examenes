@@ -1,0 +1,11 @@
+# Backend
+target/
+.aws-sam/
+dependency-reduced-pom.xml
+
+# Editores y sistema operativo
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

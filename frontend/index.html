@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programación de exámenes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="cabecera-contenido">
+      <h1>Programación de exámenes</h1>
+      <p id="estado-api" class="estado-api" role="status">Conectando con el API…</p>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <section class="panel" aria-labelledby="titulo-lista">
+      <div class="panel-cabecera">
+        <h2 id="titulo-lista">Exámenes por sede y fecha</h2>
+        <form id="filtros" class="filtros">
+          <label class="campo">
+            <span>Sede</span>
+            <select id="filtro-sede" name="sedeId"></select>
+          </label>
+          <label class="campo">
+            <span>Fecha</span>
+            <input type="date" id="filtro-fecha" name="fecha">
+          </label>
+        </form>
+      </div>
+
+      <p id="lista-mensaje" class="lista-mensaje" role="status"></p>
+      <div class="tabla-contenedor">
+        <table id="tabla-examenes" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Horario</th>
+              <th scope="col">Grado</th>
+              <th scope="col">Curso</th>
+              <th scope="col">Duración</th>
+              <th scope="col">Estado</th>
+              <th scope="col"><span class="solo-lectores">Acciones</span></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-programar">
+      <h2 id="titulo-programar">Programar examen</h2>
+      <form id="form-programar" class="formulario">
+        <label class="campo">
+          <span>Sede</span>
+          <select name="sedeId" required></select>
+        </label>
+        <label class="campo">
+          <span>Grado</span>
+          <select name="gradoId" required></select>
+        </label>
+        <label class="campo">
+          <span>Curso</span>
+          <select name="cursoId" required></select>
+        </label>
+        <label class="campo">
+          <span>Fecha</span>
+          <input type="date" name="fecha" required>
+        </label>
+        <div class="fila">
+          <label class="campo">
+            <span>Hora de inicio</span>
+            <input type="time" name="horaInicio" required>
+          </label>
+          <label class="campo">
+            <span>Duración (minutos)</span>
+            <input type="number" name="duracionMinutos" min="15" max="480" step="5" value="90" required>
+          </label>
+        </div>
+        <p id="error-programar" class="error" role="alert" hidden></p>
+        <button type="submit" class="boton boton-primario">Programar examen</button>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="dialogo-editar" aria-labelledby="titulo-editar">
+    <form id="form-editar" class="formulario">
+      <h2 id="titulo-editar">Editar examen</h2>
+      <p id="resumen-editar" class="resumen"></p>
+      <label class="campo">
+        <span>Fecha</span>
+        <input type="date" name="fecha" required>
+      </label>
+      <div class="fila">
+        <label class="campo">
+          <span>Hora de inicio</span>
+          <input type="time" name="horaInicio" required>
+        </label>
+        <label class="campo">
+          <span>Duración (minutos)</span>
+          <input type="number" name="duracionMinutos" min="15" max="480" step="5" required>
+        </label>
+      </div>
+      <p id="error-editar" class="error" role="alert" hidden></p>
+      <div class="acciones">
+        <button type="button" class="boton" id="cerrar-editar">Cerrar</button>
+        <button type="submit" class="boton boton-primario">Guardar cambios</button>
+      </div>
+    </form>
+  </dialog>
+
+  <p id="aviso" class="aviso" role="status" aria-live="polite" hidden></p>
+
+  <script src="app.js"></script>
+</body>
+</html>
